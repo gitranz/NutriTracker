@@ -1,0 +1,85 @@
+Here’s a precise, end-to-end “build spec” you can paste into Codex (or any code-gen system) to get a working prototype. It’s opinionated for maximum portability: a 100% static web app (no server required to run), with optional thin proxies if you later want API keys or AI services.
+
+---
+
+# Prompt for Codex AI — Browser-Only Nutrition Tracker (Portable Folders)
+
+## Goal
+
+Build a **browser-based, fully portable nutrition tracker** that can be copied as a folder and opened via `index.html`. It supports:
+
+* only used by one person (installed locally on a machine or on a network share)
+* per-day tracking
+* calorie counts and macronutrients (protein, carbs, fats)
+* adding foods either **by manual macro entry** or **by searching an internet food database**
+* optional **meal photo upload → AI macro estimate**
+* **export** of daily entries to timestamped files (CSV + JSON)
+* a **dashboard** with charts of daily macro totals
+
+## Constraints & Non-Negotiables
+
+* **No server required to run.** Ship a static site (`/index.html`, `/assets/...`). All persistence is client-side .
+* **Portable by folder copy.** Opening `index.html` in any modern browser should work. 
+* **Exports** saved via browser download (File System Access API if available; fallback to blob download).
+
+## Core Features & UX
+
+### 1) Day View (default)
+
+* Date selector (today by default).
+* **Add Food**:
+
+  * **Manual**: name + protein_g + carbs_g + fats_g; kcal auto-computed live.
+  * **Search DB**: search input → results list with per-100g nutrition → quantity selector (g) → app computes macros & kcal.
+  * **Upload Photo (optional)**: file picker → → prefill manual form; user can edit before save.
+* List of foods for the day with:
+  * per-item macros & kcal
+  * edit & delete
+* **Day totals** footer: macros + kcal.
+
+### 2) Dashboard
+
+* Recharts **stacked bar** or **grouped bar**:
+
+  * X-axis: days (rolling 14 or 30).
+  * Series: protein_g, carbs_g, fats_g (macros per day).
+* Optional line overlay for kcal.
+* Date range filter.
+
+### 3) Data I/O
+
+* **Export** current day, date range, or all data:
+
+  * **CSV** schema: `date,food_name,protein_g,carbs_g,fats_g,kcal,source,....`
+  * **JSON**: array of <schema>.
+  * Filename with **timestamp** (UTC in name) for other apps to pick up.
+* **Import** (optional bonus): merge strategy (dedupe by id; otherwise assign new ids).
+
+### 4) Settings
+
+* Toggle external integrations:
+
+  * Food DB provider (Mock | FoodData Central | Nutritionix).
+  * Vision provider (Mock | OpenAI Vision | Replicate).
+* Units are **fixed to grams & kcal** to avoid complexity.
+* Data **backup/restore** buttons (JSON).
+
+
+## Validation & UX Rules
+
+* Prevent negative grams. Show inline errors.
+* Round display to 0 decimals for grams and kcal; store full precision internally.
+
+## Acceptance Criteria (must all pass)
+
+1. Adding foods **manually** updates day totals and dashboard.
+3. **Photo upload** returns a prefilled form that the user can edit before saving.
+4. **Exports**:
+
+   * CSV and JSON downloads; filenames include UTC timestamp to the second.
+   * CSV columns exactly: `date,food_name,protein_g,carbs_g,fats_g,kcal,source,sourceRef`.
+5. **Dashboard** shows daily bars for P/C/F over a selectable date range (default 14 days).
+6. App runs by opening `index.html` via dev server (Vite) and continues to work if folder is copied elsewhere.
+
+**Deliverables**: Generate the full project and README with setup instructions.
+

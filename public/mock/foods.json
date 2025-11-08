@@ -1,0 +1,75 @@
+[
+  {
+    "id": "chicken-breast",
+    "name": "Chicken Breast (grilled, skinless)",
+    "per100g": { "protein_g": 31, "carbs_g": 0, "fats_g": 3.6, "kcal": 165 },
+    "tags": ["chicken", "poultry", "protein"],
+    "brand": "Generic"
+  },
+  {
+    "id": "salmon-fillet",
+    "name": "Salmon Fillet (baked)",
+    "per100g": { "protein_g": 25, "carbs_g": 0, "fats_g": 14, "kcal": 208 },
+    "tags": ["fish", "omega-3"]
+  },
+  {
+    "id": "oatmeal-dry",
+    "name": "Rolled Oats (dry)",
+    "per100g": { "protein_g": 13.2, "carbs_g": 67.7, "fats_g": 6.5, "kcal": 379 },
+    "tags": ["grains", "breakfast"]
+  },
+  {
+    "id": "greek-yogurt-plain",
+    "name": "Greek Yogurt (non-fat, plain)",
+    "per100g": { "protein_g": 10.3, "carbs_g": 3.6, "fats_g": 0.4, "kcal": 59 },
+    "tags": ["dairy", "snack"]
+  },
+  {
+    "id": "quinoa-cooked",
+    "name": "Quinoa (cooked)",
+    "per100g": { "protein_g": 4.4, "carbs_g": 21.3, "fats_g": 1.9, "kcal": 120 },
+    "tags": ["grain", "vegetarian"]
+  },
+  {
+    "id": "black-beans-cooked",
+    "name": "Black Beans (cooked)",
+    "per100g": { "protein_g": 8.9, "carbs_g": 23.7, "fats_g": 0.5, "kcal": 132 },
+    "tags": ["legume", "fiber"]
+  },
+  {
+    "id": "almonds",
+    "name": "Almonds",
+    "per100g": { "protein_g": 21.2, "carbs_g": 21.6, "fats_g": 49.9, "kcal": 579 },
+    "tags": ["nuts", "snack"]
+  },
+  {
+    "id": "sweet-potato-baked",
+    "name": "Sweet Potato (baked, flesh only)",
+    "per100g": { "protein_g": 2, "carbs_g": 20.7, "fats_g": 0.1, "kcal": 90 },
+    "tags": ["vegetable", "complex-carb"]
+  },
+  {
+    "id": "broccoli-steamed",
+    "name": "Broccoli (steamed)",
+    "per100g": { "protein_g": 2.8, "carbs_g": 6.6, "fats_g": 0.4, "kcal": 35 },
+    "tags": ["vegetable", "greens"]
+  },
+  {
+    "id": "avocado",
+    "name": "Avocado",
+    "per100g": { "protein_g": 2, "carbs_g": 8.5, "fats_g": 14.7, "kcal": 160 },
+    "tags": ["fruit", "healthy-fat"]
+  },
+  {
+    "id": "brown-rice-cooked",
+    "name": "Brown Rice (cooked)",
+    "per100g": { "protein_g": 2.6, "carbs_g": 23, "fats_g": 0.9, "kcal": 111 },
+    "tags": ["grain", "carb"]
+  },
+  {
+    "id": "tofu-firm",
+    "name": "Tofu (firm)",
+    "per100g": { "protein_g": 12.2, "carbs_g": 7.8, "fats_g": 7, "kcal": 145 },
+    "tags": ["soy", "vegetarian"]
+  }
+]
